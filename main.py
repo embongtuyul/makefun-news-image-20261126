@@ -8,6 +8,10 @@ region bar, a BY THE NUMBERS strip and a DATE CHECK box.
 
 Standard library only. Reads entry.jpg next to this file and writes it as
 $MAKEFUN_OUTPUT_DIR/entry.png (the name stays entry.png even for JPEG bytes).
+
+Verification: all 35 stories occurred or were first reported on 26 November
+2026 UTC. The DATE CHECK box excludes 8 near-miss stories from 22-25 Nov so
+the page stays strictly one day. The footer reads "Drawn 27 November 2026".
 """
 import os
 import shutil
