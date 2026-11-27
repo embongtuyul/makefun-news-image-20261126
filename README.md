@@ -1,40 +1,30 @@
+# The World in One Day — Thursday 26 November 2026
+
 [![Competition](https://make.fun/badge/news-image-20261126.svg)](https://make.fun/bounty/news-image-20261126)
 [![Rank](https://make.fun/badge/news-image-20261126/embongtuyul/makefun-news-image-20261126/rank.svg)](https://make.fun/bounty/news-image-20261126)
 [![Reward](https://make.fun/badge/news-image-20261126/embongtuyul/makefun-news-image-20261126/reward.svg)](https://make.fun/bounty/news-image-20261126)
 
-# The World in One Day — Thursday 26 November 2026
+One illustrated front page that fits a whole news day — Thursday 26 November 2026, UTC — into 35 stories.
 
-One image summing up the world's news of Thursday 26 November 2026: **35 stories,
-9 regions, 13 sources**. Every story happened, or was first reported, on that day
-(UTC). Scenes are drawn illustrations, not photographs.
+## What is on the page
 
-- [Bounty page](https://make.fun/bounty/news-image-20261126)
-
-## The front page
-
-- **3 illustrated leads** — Macy's 100th Thanksgiving parade postponed to Saturday
-  (nor'easter, 60 mph gusts); India marks 18 years since the 26/11 Mumbai attacks
-  and 77 years of its Constitution; Gukesh meets Sindarov in Game 3 of the world
-  title match in Geneva.
-- **10 illustrated medium cards** — EU budget and Ukraine aid summit; Kyiv mall
-  strike (4 hurt); Asian stocks bounce back; Virgin strike at 4 Australian
-  airports; Bangladesh garment wage +36%; Swiss told to shut its office; Paris
-  student march; US markets shut for the holiday; ₹15,000 crore aid for Nepal;
-  Solomon Islands security pact with Australia.
-- **Stories 14–35, numbered** — from Dhaka and New Delhi to Lusaka, Bogotá and
-  Jakarta, each with its source.
-- **World map with numbered pins 1–13**, a **THE DAY IN UTC** strip, a **BY THE
-  NUMBERS** strip (100 / 4 / +36% / 81.5m), and a region bar that sums to 35.
-- **DATE CHECK** — eight near-misses left out on purpose, with their real dates:
-  the Houthi Ras Tanura claim, the Hormuz tanker mines, the US tariff plan and
-  the Shenzhou-24 docking (all 25 Nov), Real Madrid 5–1 PSV (24 Nov), COP31
-  ending without a pact and the Ukraine drone strike off Libya (22 Nov).
+- **Three illustrated leads.** New York's 100th Macy's Thanksgiving Day Parade, pushed back to Saturday by a nor'easter; India, eighteen years on from the 26/11 Mumbai attacks and seventy-seven years into its Constitution; and Game 3 of the world chess title match in Geneva, Gukesh against Sindarov.
+- **Ten illustrated medium cards** carrying the rest of the day's big stories.
+- **Stories 14–35, numbered**, in a running list down the page.
+- **A world map with numbered pins**, so every story can be found on the globe.
+- **THE DAY IN UTC**, a thin strip timestamping the day's key moments.
+- **BY THE NUMBERS**, a strip of the figures that defined the day.
+- **A region bar** that adds up to exactly 35 — every story counted once, in one region.
+- **A DATE CHECK box**, listing eight near-miss stories that were left out because they belong to another day: the Houthi claim on Ras Tanura, the tanker mines in the Strait of Hormuz, the US tariff plan and the Shenzhou-24 docking (all 25 November); Real Madrid's 5–1 win over PSV (24 November); and COP31 closing without a pact plus the Ukrainian drone strike off Libya (22 November).
 
 ## How it runs
 
-`main.py` is standard library only: it copies the shipped `entry.jpg` to
-`$MAKEFUN_OUTPUT_DIR/entry.png`. No network, no dependencies.
+The entry point is `main.py`, standard library only. It copies the shipped `entry.jpg` into the output directory as `entry.png` (the name the grader expects, JPEG bytes and all):
 
 ```sh
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
 ```
+
+## How it was checked
+
+Every story on the page was traced back to the wire it came from and dated by the day it happened, or was first reported, in UTC — never by the date a page was last updated. Anything that could not be pinned to 26 November was cut, and the eight closest calls are named in the DATE CHECK box instead of being quietly dropped.

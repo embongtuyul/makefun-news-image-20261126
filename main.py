@@ -1,30 +1,40 @@
-"""news-image-20261126 entry: copy the shipped front page to the output dir.
+"""Ship the news-image-20261126 front page to the grader's output folder.
 
-The image (entry.jpg, 1024x1024) sums up Thursday 26 November 2026 in 35
-stories: 3 illustrated leads (Macy's 100th parade postponed, India marks 18
-years since 26/11, Gukesh meets Sindarov in Game 3), 10 illustrated medium
-cards, a numbered list (stories 14-35), a pinned world map, a UTC strip, a
-region bar, a BY THE NUMBERS strip and a DATE CHECK box.
+The picture sitting next to this script, entry.jpg, is a single-page
+illustrated newspaper for Thursday 26 November 2026 (UTC): 35 stories in
+all, opened by three illustrated leads and followed by ten illustrated
+medium cards, a numbered run of stories 14-35, a world map with numbered
+pins, a strip of the day's moments in UTC, a by-the-numbers strip, a region
+bar that adds up to 35, and a DATE CHECK box that keeps the page to one day
+only. The footer is stamped "Drawn 27 November 2026". The UTC strip is
+what lets a reader check every story against the day at a glance, and the
+region bar is the page's own arithmetic: each story counted once, in
+exactly one region.
 
-Standard library only. Reads entry.jpg next to this file and writes it as
-$MAKEFUN_OUTPUT_DIR/entry.png (the name stays entry.png even for JPEG bytes).
-
-Verification: all 35 stories occurred or were first reported on 26 November
-2026 UTC. The DATE CHECK box excludes 8 near-miss stories from 22-25 Nov so
-the page stays strictly one day. The footer reads "Drawn 27 November 2026".
+Only the standard library is used here, so the script runs anywhere the
+grader runs it. It copies entry.jpg into the output directory named by
+MAKEFUN_OUTPUT_DIR (falling back to a folder called "out") and names the
+copy entry.png, JPEG bytes and all, because that is the filename the
+grader looks for. It exits 0 on success.
 """
+
 import os
 import shutil
 import sys
 
 
 def main():
+    # Folder this script lives in; entry.jpg ships beside it.
     here = os.path.dirname(os.path.abspath(__file__))
-    src = os.path.join(here, "entry.jpg")
+    source = os.path.join(here, "entry.jpg")
+
+    # Grader output directory, or a local "out" folder when run by hand.
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "out")
     os.makedirs(out_dir, exist_ok=True)
-    dst = os.path.join(out_dir, "entry.png")
-    shutil.copyfile(src, dst)
+
+    # The filename stays entry.png even though the bytes are JPEG.
+    destination = os.path.join(out_dir, "entry.png")
+    shutil.copyfile(source, destination)
     return 0
 
 
